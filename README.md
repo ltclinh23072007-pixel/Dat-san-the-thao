@@ -29,4 +29,3 @@ Website đặt sân thể thao trực tuyến và quản lý lịch/giải đấ
 3. Mở `http://localhost/phpmyadmin`, tạo database (ví dụ `sportbook_db`) và **Import** file `database/sportbook_db.sql`.
 4. Kiểm tra thông tin kết nối database trong thư mục `config/` cho khớp với cấu hình MySQL local của bạn.
 5. Truy cập `http://localhost/dat_san_the_thao/` trên trình duyệt để sử dụng.
-```[cite: 11]
