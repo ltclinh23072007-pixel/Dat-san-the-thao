@@ -30,6 +30,3 @@ Website đặt sân thể thao trực tuyến và quản lý lịch/giải đấ
 4. Kiểm tra thông tin kết nối database trong thư mục `config/` cho khớp với cấu hình MySQL local của bạn.
 5. Truy cập `http://localhost/dat_san_the_thao/` trên trình duyệt để sử dụng.
 ```[cite: 11]
-
-### Mẹo nhỏ trên GitHub
-* Trong ảnh đang có file `.DS_Store` nằm trong danh sách file của repo — sau khi commit xong `README.md`, bạn có thể xóa `.DS_Store` (hoặc đảm bảo `.gitignore` có dòng `.DS_Store`) để thư mục trên GitHub sạch sẽ hơn[cite: 11].
