@@ -1,15 +1,12 @@
 -- ============================================================
 -- SportBook — Cơ sở dữ liệu Nền tảng Đặt sân & Quản lý Giải đấu
--- BOOK • PLAY • ENJOY
 -- Engine: InnoDB | Charset: utf8mb4_unicode_ci
+-- Hướng dẫn import:
+--   + Local (XAMPP): Tạo/chọn database `sportbook_db` trong phpMyAdmin rồi Import file này.
+--   + Hosting (InfinityFree): Chọn database `if0_43553257_...` trong phpMyAdmin rồi Import trực tiếp.
 -- ============================================================
 
-CREATE DATABASE IF NOT EXISTS `sportbook_db`
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-
-USE `sportbook_db`;
-
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 SET FOREIGN_KEY_CHECKS = 0;
 
 DROP TABLE IF EXISTS `dispute_messages`;
