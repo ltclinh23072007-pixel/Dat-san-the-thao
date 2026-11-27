@@ -2,24 +2,43 @@
 /**
  * SportBook — Cấu hình kết nối & tiện ích dùng chung
  * PHP thuần + PDO (không dùng Composer)
- * Database: sportbook_db | Charset: utf8mb4
+ * Tự động nhận diện môi trường Local (XAMPP) và Hosting (InfinityFree)
  */
 
-define('DB_HOST',    'localhost');
-define('DB_NAME',    'sportbook_db');
-define('DB_USER',    'root');
-define('DB_PASS',    '');
+$httpHostRaw = strtolower((string) ($_SERVER['HTTP_HOST'] ?? 'localhost'));
+$httpHost    = preg_replace('/:\d+$/', '', $httpHostRaw);
+$isLocalHost = in_array($httpHost, ['localhost', '127.0.0.1', '::1'], true)
+    || (bool) preg_match('/\.(local|test)$/', $httpHost);
+
+// Thông số kết nối môi trường Local (XAMPP)
+define('LOCAL_DB_HOST', 'localhost');
+define('LOCAL_DB_NAME', 'sportbook_db');
+define('LOCAL_DB_USER', 'root');
+define('LOCAL_DB_PASS', '');
+
+// Thông số kết nối môi trường Hosting InfinityFree (sportbookln.wuaze.com)
+define('HOSTING_DB_HOST', 'sql211.infinityfree.com');
+define('HOSTING_DB_NAME', 'if0_43553257_sportbook1');
+define('HOSTING_DB_USER', 'if0_43553257');
+define('HOSTING_DB_PASS', 'IZOMQdGwb3');
+
+define('DB_HOST',    $isLocalHost ? LOCAL_DB_HOST : HOSTING_DB_HOST);
+define('DB_NAME',    $isLocalHost ? LOCAL_DB_NAME : HOSTING_DB_NAME);
+define('DB_USER',    $isLocalHost ? LOCAL_DB_USER : HOSTING_DB_USER);
+define('DB_PASS',    $isLocalHost ? LOCAL_DB_PASS : HOSTING_DB_PASS);
 define('DB_CHARSET', 'utf8mb4');
 
 define('SITE_NAME',   'SportBook');
 define('SITE_SLOGAN', 'BOOK PLAY ENJOY');
 
 if (!defined('BASE_URL')) {
-    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
+    $scheme = $isHttps ? 'https' : 'http';
     $host   = $_SERVER['HTTP_HOST'] ?? 'localhost';
     $script = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
     $root   = preg_replace('#/(owner|admin|api)$#', '', $script);
-    $root   = rtrim($root, '/');
+    $root   = ($root === '/' || $root === '\\') ? '' : rtrim($root, '/');
     define('BASE_URL', $scheme . '://' . $host . $root);
 }
 
@@ -28,7 +47,7 @@ date_default_timezone_set('Asia/Ho_Chi_Minh');
 
 require_once ROOT_PATH . '/includes/mailer.php';
 
-ini_set('display_errors', '1');
+ini_set('display_errors', $isLocalHost ? '1' : '0');
 error_reporting(E_ALL);
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -585,24 +604,24 @@ function dispute_category_label(string $cat): string
 
 function dispute_status_label(string $status): string
 {
-    return match ($status) {
-        'open'      => 'Mới tiếp nhận',
-        'in_review' => 'Đang xử lý',
-        'resolved'  => 'Đã giải quyết',
-        'closed'    => 'Đã đóng',
-        default     => $status,
-    };
+    switch ($status) {
+        case 'open':      return 'Mới tiếp nhận';
+        case 'in_review': return 'Đang xử lý';
+        case 'resolved':  return 'Đã giải quyết';
+        case 'closed':    return 'Đã đóng';
+        default:          return $status;
+    }
 }
 
 function dispute_status_badge(string $status): string
 {
-    return match ($status) {
-        'open'      => '<span class="badge badge-pending">Mới tiếp nhận</span>',
-        'in_review' => '<span class="badge badge-confirmed">Đang xử lý</span>',
-        'resolved'  => '<span class="badge badge-completed">Đã giải quyết</span>',
-        'closed'    => '<span class="badge badge-cancelled">Đã đóng</span>',
-        default     => '<span class="badge">' . e($status) . '</span>',
-    };
+    switch ($status) {
+        case 'open':      return '<span class="badge badge-pending">Mới tiếp nhận</span>';
+        case 'in_review': return '<span class="badge badge-confirmed">Đang xử lý</span>';
+        case 'resolved':  return '<span class="badge badge-completed">Đã giải quyết</span>';
+        case 'closed':    return '<span class="badge badge-cancelled">Đã đóng</span>';
+        default:          return '<span class="badge">' . e($status) . '</span>';
+    }
 }
 
 function can_access_dispute(array $dispute, array $user): bool
