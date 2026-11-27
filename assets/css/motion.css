@@ -1,0 +1,286 @@
+/* ============================================================
+   SportBook — UI/UX Motion System (CSS3 Pure)
+   Phong cách mượt mà, tinh tế chuẩn Figma & Magic UI
+   ============================================================ */
+
+:root {
+  --sb-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --sb-gold: #C5A059;
+  --sb-gold-soft: rgba(197, 160, 89, 0.14);
+  --sb-gold-border: rgba(197, 160, 89, 0.5);
+}
+
+/* 1. Sticky Glass Header */
+.site-header {
+  transition: background-color 0.32s var(--sb-ease-out),
+              backdrop-filter 0.32s var(--sb-ease-out),
+              box-shadow 0.32s var(--sb-ease-out),
+              border-color 0.32s var(--sb-ease-out);
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(7, 13, 25, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: rgba(197, 160, 89, 0.25);
+  box-shadow: 0 12px 32px rgba(7, 13, 25, 0.28);
+}
+
+.site-header .nav-link {
+  position: relative;
+  transition: color 0.22s var(--sb-ease-out);
+}
+
+/* 2. Spotlight Card & Border Glow */
+.court-card,
+.process-card,
+.stat-card,
+.card {
+  position: relative;
+  transition: transform 0.32s var(--sb-ease-out),
+              box-shadow 0.32s var(--sb-ease-out),
+              border-color 0.32s var(--sb-ease-out);
+}
+
+.court-card::before,
+.process-card::before,
+.stat-card::before,
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--sb-gold-soft),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.35s var(--sb-ease-out);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.court-card > *,
+.process-card > *,
+.stat-card > *,
+.card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.court-card:hover::before,
+.process-card:hover::before,
+.stat-card:hover::before,
+.card:hover::before {
+  opacity: 1;
+}
+
+.court-card:hover,
+.process-card:hover,
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--sb-gold-border);
+  box-shadow: 0 18px 38px rgba(11, 19, 32, 0.1),
+              0 0 0 1px rgba(197, 160, 89, 0.18);
+}
+
+.court-card .court-card-media img {
+  transition: transform 0.55s var(--sb-ease-out);
+}
+
+.court-card:hover .court-card-media img {
+  transform: scale(1.04);
+}
+
+/* 3. Shimmer Button (Nút ánh kim lướt & độ nảy nhấn) */
+.btn {
+  transition: transform 0.2s var(--sb-ease-out),
+              box-shadow 0.25s var(--sb-ease-out),
+              background-color 0.25s var(--sb-ease-out),
+              border-color 0.25s var(--sb-ease-out),
+              color 0.25s var(--sb-ease-out);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-gold,
+.sb-shimmer-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-gold::after,
+.sb-shimmer-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 80%
+  );
+  transform: translateX(-125%);
+  transition: transform 0.65s var(--sb-ease-out);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.btn-gold:hover:not(:disabled)::after,
+.sb-shimmer-btn:hover:not(:disabled)::after {
+  transform: translateX(125%);
+}
+
+.btn-gold:hover:not(:disabled) {
+  box-shadow: 0 10px 24px rgba(197, 160, 89, 0.34);
+}
+
+/* 4. Scroll Reveal Staggered */
+.sb-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s var(--sb-ease-out),
+              transform 0.65s var(--sb-ease-out);
+  transition-delay: var(--sb-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.sb-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+/* 5. Sliding Tab Indicator */
+.detail-tabs.has-sliding-indicator {
+  position: relative;
+}
+
+.detail-tabs.has-sliding-indicator .tab-btn.is-active {
+  border-bottom-color: transparent;
+}
+
+.sb-tab-indicator {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, #C5A059 0%, #E3C483 100%);
+  border-radius: 999px;
+  transition: transform 0.34s var(--sb-ease-out),
+              width 0.34s var(--sb-ease-out),
+              opacity 0.2s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* 6. Smooth Modal, Chat Widget & Toast */
+.gps-modal-overlay {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: sbFadeIn 0.25s var(--sb-ease-out);
+}
+
+.gps-modal-card {
+  animation: sbPopIn 0.32s var(--sb-ease-out);
+}
+
+.chat-panel {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transform-origin: bottom right;
+  transition: opacity 0.28s var(--sb-ease-out),
+              transform 0.28s var(--sb-ease-out),
+              visibility 0.28s ease;
+}
+
+.chat-widget:not(.is-open) .chat-panel {
+  opacity: 0;
+  transform: scale(0.94) translateY(10px);
+  pointer-events: none;
+}
+
+.chat-widget.is-open .chat-panel {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.toast-alert {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: sbToastIn 0.36s var(--sb-ease-out);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast-alert.is-leaving {
+  opacity: 0;
+  transform: translateX(18px);
+}
+
+@keyframes sbFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sbPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes sbToastIn {
+  from {
+    opacity: 0;
+    transform: translateX(22px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* 7. Tôn trọng cài đặt giảm chuyển động của người dùng */
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .court-card,
+  .process-card,
+  .stat-card,
+  .card,
+  .court-card::before,
+  .process-card::before,
+  .stat-card::before,
+  .card::before,
+  .court-card .court-card-media img,
+  .btn,
+  .btn-gold::after,
+  .sb-shimmer-btn::after,
+  .sb-reveal,
+  .sb-tab-indicator,
+  .gps-modal-overlay,
+  .gps-modal-card,
+  .chat-panel,
+  .toast-alert {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .sb-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .court-card:hover,
+  .process-card:hover,
+  .stat-card:hover {
+    transform: none !important;
+  }
+}
